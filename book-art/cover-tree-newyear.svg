@@ -1,0 +1,209 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 600 800"
+  preserveAspectRatio="xMidYMid meet"
+  data-kind="art"
+  data-label="Новогодняя ёлка с гирляндами (линии)"
+  data-holiday="newyear"
+  data-order="12"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round">
+
+  <!-- STAGE 1 : большая звезда, гало, лучи, искры -->
+  <g
+    data-stage="1"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+
+    <path d="M 300 60 L 312.3 95.0 L 349.5 95.9 L 320.0 118.5 L 330.6 154.1
+             L 300 133 L 269.4 154.1 L 280.0 118.5 L 250.5 95.9 L 287.7 95.0 Z" />
+
+    <path
+      d="M 300 88 L 305.9 103.9 L 322.8 104.6 L 309.5 115.1 L 314.1 131.4
+         L 300 122 L 285.9 131.4 L 290.5 115.1 L 277.2 104.6 L 294.1 103.9 Z"
+      stroke-width="1.4" />
+
+    <circle cx="300" cy="112" r="68" stroke-width="1.2" opacity=".75" />
+
+    <circle cx="300" cy="112" r="82" stroke-width="1" opacity=".45" />
+
+    <circle cx="300" cy="112" r="5" stroke-width="1.8" />
+
+    <line x1="300" y1="36" x2="300" y2="16" stroke-width="2" />
+    <line x1="246" y1="58" x2="230" y2="42" stroke-width="1.8" />
+    <line x1="354" y1="58" x2="370" y2="42" stroke-width="1.8" />
+
+    <path d="M 196 128 L 200 142 L 214 146 L 200 150 L 196 164 L 192 150
+             L 178 146 L 192 142 Z" stroke-width="1.6" />
+    <path d="M 404 128 L 408 142 L 422 146 L 408 150 L 404 164 L 400 150
+             L 386 146 L 400 142 Z" stroke-width="1.6" />
+    <path d="M 110 287 L 112.9 297.1 L 123 300 L 112.9 302.9 L 110 313
+             L 107.1 302.9 L 97 300 L 107.1 297.1 Z" stroke-width="1.4" />
+    <path d="M 490 287 L 492.9 297.1 L 503 300 L 492.9 302.9 L 490 313
+             L 487.1 302.9 L 477 300 L 487.1 297.1 Z" stroke-width="1.4" />
+  </g>
+
+  <!-- STAGE 2 : силуэт ёлки, ствол, внутренние дуги -->
+  <g
+    data-stage="2"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+
+    <path d="M 300 160
+             Q 336 214 372 268
+             Q 355 282 338 296
+             Q 374 336 410 376
+             Q 391 391 372 406
+             Q 412 449 452 492
+             Q 431 508 410 524
+             Q 452 566 494 608
+             Q 469 626 444 644
+             Q 460 656 472 668
+             L 128 668
+             Q 140 656 156 644
+             Q 131 626 106 608
+             Q 148 566 190 524
+             Q 169 508 148 492
+             Q 188 449 228 406
+             Q 209 391 190 376
+             Q 226 336 262 296
+             Q 245 282 228 268
+             Q 264 214 300 160
+             Z" />
+
+    <path d="M 272 664 L 268 716 L 332 716 L 328 664" stroke-width="2" />
+
+    <path d="M 276 208 Q 300 226 324 208" stroke-width="1.3" opacity=".7" />
+    <path d="M 262 296 Q 300 320 338 296" stroke-width="1.3" opacity=".7" />
+    <path d="M 228 406 Q 300 440 372 406" stroke-width="1.3" opacity=".7" />
+    <path d="M 190 524 Q 300 568 410 524" stroke-width="1.3" opacity=".7" />
+    <path d="M 156 644 Q 300 678 444 644" stroke-width="1.3" opacity=".7" />
+  </g>
+
+  <!-- STAGE 3 : верхние гирлянды и шары -->
+  <g
+    data-stage="3"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+
+    <path d="M 246 250 Q 300 288 354 250" stroke-width="2" />
+    <path d="M 218 348 Q 300 400 382 348" stroke-width="2" />
+
+    <line x1="273" y1="264" x2="273" y2="272" stroke-width="1.2" />
+    <line x1="300" y1="269" x2="300" y2="277" stroke-width="1.2" />
+    <line x1="327" y1="264" x2="327" y2="272" stroke-width="1.2" />
+
+    <circle cx="273" cy="280" r="7.5" />
+    <circle cx="300" cy="285" r="8" />
+    <circle cx="327" cy="280" r="7.5" />
+
+    <line x1="259" y1="367" x2="259" y2="375" stroke-width="1.2" />
+    <line x1="300" y1="374" x2="300" y2="382" stroke-width="1.2" />
+    <line x1="341" y1="367" x2="341" y2="375" stroke-width="1.2" />
+
+    <circle cx="259" cy="383" r="8" />
+    <circle cx="300" cy="390" r="8.5" />
+    <circle cx="341" cy="383" r="8" />
+  </g>
+
+  <!-- STAGE 4 : нижние гирлянды и шары -->
+  <g
+    data-stage="4"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+
+    <path d="M 186 458 Q 300 522 414 458" stroke-width="2" />
+    <path d="M 152 578 Q 300 654 448 578" stroke-width="2" />
+
+    <line x1="243" y1="482" x2="243" y2="490" stroke-width="1.2" />
+    <line x1="300" y1="490" x2="300" y2="498" stroke-width="1.2" />
+    <line x1="357" y1="482" x2="357" y2="490" stroke-width="1.2" />
+
+    <circle cx="243" cy="490" r="8" />
+    <circle cx="300" cy="498" r="9" />
+    <circle cx="357" cy="490" r="8" />
+
+    <line x1="226" y1="606" x2="226" y2="614" stroke-width="1.2" />
+    <line x1="300" y1="616" x2="300" y2="624" stroke-width="1.2" />
+    <line x1="374" y1="606" x2="374" y2="614" stroke-width="1.2" />
+
+    <circle cx="226" cy="614" r="8.5" />
+    <circle cx="300" cy="624" r="9.5" />
+    <circle cx="374" cy="614" r="8.5" />
+  </g>
+
+  <!-- STAGE 5 : шары на лапах и боковые искры -->
+  <g
+    data-stage="5"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+
+    <line x1="355" y1="272" x2="352" y2="281" stroke-width="1.2" />
+    <line x1="245" y1="272" x2="248" y2="281" stroke-width="1.2" />
+    <circle cx="352" cy="290" r="9" />
+    <circle cx="248" cy="290" r="9" />
+
+    <line x1="394" y1="382" x2="390" y2="391" stroke-width="1.2" />
+    <line x1="206" y1="382" x2="210" y2="391" stroke-width="1.2" />
+    <circle cx="390" cy="400" r="10" />
+    <circle cx="210" cy="400" r="10" />
+
+    <line x1="434" y1="498" x2="428" y2="507" stroke-width="1.2" />
+    <line x1="166" y1="498" x2="172" y2="507" stroke-width="1.2" />
+    <circle cx="428" cy="516" r="10" />
+    <circle cx="172" cy="516" r="10" />
+
+    <path d="M 120 407 L 122.9 417.1 L 133 420 L 122.9 422.9 L 120 433
+             L 117.1 422.9 L 107 420 L 117.1 417.1 Z" stroke-width="1.4" />
+    <path d="M 480 407 L 482.9 417.1 L 493 420 L 482.9 422.9 L 480 433
+             L 477.1 422.9 L 467 420 L 477.1 417.1 Z" stroke-width="1.4" />
+  </g>
+
+  <!-- STAGE 6 : земля, подарки, искры на снегу -->
+  <g
+    data-stage="6"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.9"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+
+    <path d="M 54 706 Q 150 678 300 690 Q 450 702 546 678" stroke-width="2.2" />
+    <path d="M 92 726 Q 148 700 214 722" stroke-width="1.5" />
+    <path d="M 386 722 Q 452 700 508 726" stroke-width="1.5" />
+
+    <path d="M 138 700 L 202 700 L 202 744 L 138 744 Z" />
+    <line x1="138" y1="718" x2="202" y2="718" stroke-width="1.4" />
+    <line x1="170" y1="700" x2="170" y2="744" stroke-width="1.4" />
+    <path d="M 156 700 C 156 688 170 686 170 700 C 170 686 184 688 184 700"
+          stroke-width="1.5" />
+
+    <path d="M 398 706 L 456 706 L 456 742 L 398 742 Z" />
+    <line x1="398" y1="722" x2="456" y2="722" stroke-width="1.4" />
+    <line x1="427" y1="706" x2="427" y2="742" stroke-width="1.4" />
+    <path d="M 415 706 C 415 696 427 694 427 706 C 427 694 439 696 439 706"
+          stroke-width="1.5" />
+
+    <path d="M 250 714 L 252.2 721.8 L 260 724 L 252.2 726.2 L 250 734
+             L 247.8 726.2 L 240 724 L 247.8 721.8 Z" stroke-width="1.3" />
+    <path d="M 356 706 L 358.2 713.8 L 366 716 L 358.2 718.2 L 356 726
+             L 353.8 718.2 L 346 716 L 353.8 713.8 Z" stroke-width="1.3" />
+  </g>
+</svg>

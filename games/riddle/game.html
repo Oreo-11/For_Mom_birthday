@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Три Загадки Филина</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    font-family: Georgia, 'PT Serif', serif;
+    color: #fff8e7;
+    background: radial-gradient(circle at 50% 22%, #1a3a5c 0%, #0d1b2e 62%, #050b14 100%);
+    display: flex; align-items: center; justify-content: center;
+    padding: 22px 18px;
+    position: relative; user-select: none;
+  }
+  .bg {
+    position: fixed; inset: 0;
+    background: url('bg.jpg') center / cover no-repeat;
+    pointer-events: none; z-index: 0; opacity: .9;
+  }
+  .bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 42%, rgba(13,27,46,.15) 20%, rgba(5,11,20,.75) 92%);
+  }
+  .wrap {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 16px; width: 100%; max-width: 480px;
+  }
+  h1 {
+    margin: 0; font-size: clamp(15px, 2.4vh, 19px);
+    color: #f3cc73; letter-spacing: .12em; text-transform: uppercase;
+    font-weight: 400; text-align: center;
+    text-shadow: 0 2px 14px rgba(0,0,0,.75);
+  }
+  .progress { display: flex; align-items: center; gap: 10px; }
+  .progress .star {
+    font-size: 22px; color: rgba(42, 85, 128, .85);
+    transition: color .4s, text-shadow .4s, transform .3s;
+  }
+  .progress .star.done {
+    color: #ffe090;
+    text-shadow: 0 0 14px rgba(255, 224, 144, .9);
+    transform: scale(1.15);
+  }
+  .progress .line {
+    width: 26px; height: 2px;
+    background: rgba(243, 204, 115, .25); border-radius: 2px;
+  }
+  .riddle {
+    width: 100%; padding: 22px 20px;
+    background: linear-gradient(180deg, rgba(20, 48, 80, .94), rgba(10, 24, 42, .96));
+    border: 1.5px solid rgba(243, 204, 115, .8);
+    border-radius: 14px;
+    box-shadow: 0 12px 46px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .06);
+    text-align: center;
+    transition: opacity .35s, transform .35s;
+    backdrop-filter: blur(4px);
+  }
+  .riddle.enter { opacity: 0; transform: translateY(14px); }
+  .riddle.leave { opacity: 0; transform: translateY(-14px); }
+  .riddle h2 {
+    margin: 0 0 18px; font-family: Georgia, serif;
+    font-size: clamp(14px, 2.2vh, 17px); font-weight: 400;
+    line-height: 1.55; font-style: italic; color: #fff8e7;
+  }
+  .options { display: flex; flex-direction: column; gap: 9px; }
+  .option {
+    padding: 12px 16px;
+    background: rgba(13, 27, 46, .88);
+    border: 1.5px solid rgba(42, 85, 128, .95);
+    border-radius: 9px; color: #fff8e7;
+    font-family: inherit; font-size: clamp(13px, 1.9vh, 15px);
+    cursor: pointer; transition: all .18s; text-align: center;
+  }
+  .option:hover:not(:disabled) {
+    border-color: #f3cc73; background: rgba(23, 48, 80, .96);
+    transform: translateY(-1px);
+  }
+  .option.wrong {
+    border-color: #c74b3a; background: rgba(199, 75, 58, .22);
+    animation: shake .38s;
+  }
+  .option.correct {
+    border-color: #7fd69a; background: rgba(110, 194, 110, .25);
+    box-shadow: 0 0 16px rgba(127, 214, 154, .4);
+  }
+  .option:disabled { cursor: default; }
+  .hint {
+    margin-top: 10px; min-height: 18px;
+    font-size: 12.5px; color: #f3cc73; font-style: italic;
+    opacity: 0; transition: opacity .3s;
+  }
+  .hint.show { opacity: 1; }
+  .win {
+    position: fixed; inset: 0; display: flex;
+    align-items: center; justify-content: center;
+    background: rgba(5, 11, 20, .72); z-index: 30;
+    animation: fadeIn .3s ease;
+  }
+  .win[hidden] { display: none; }
+  @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+  .win-card {
+    width: min(86vw, 340px); padding: 26px 22px;
+    background: linear-gradient(180deg, rgba(26,58,92,.98), rgba(13,27,46,.98));
+    border: 1.5px solid #f3cc73; border-radius: 16px;
+    box-shadow: 0 18px 60px rgba(243, 204, 115, .35);
+    text-align: center;
+    animation: popIn .35s cubic-bezier(.3, 1.2, .4, 1);
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(12px) scale(.9); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .win-card h2 {
+    margin: 0 0 8px; color: #f3cc73; font-weight: 400;
+    font-size: 19px; letter-spacing: .06em;
+  }
+  .win-card p { margin: 0 0 16px; font-size: 14px; font-style: italic; opacity: .85; }
+  .btn {
+    padding: 10px 24px; font-family: inherit; font-size: 14px; font-weight: 700;
+    border-radius: 8px; cursor: pointer; letter-spacing: .04em;
+    border: 1.5px solid #f3cc73; background: #f3cc73; color: #0d1b2e;
+    transition: all .18s;
+  }
+  .btn:hover { background: #fff8e7; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  /* ── тема «Загадки у Озера» (Солнечный Кисловодск) ── */
+  body.theme-lake { background: radial-gradient(circle at 50% 20%, #2f8fa0 0%, #155d6e 55%, #07303a 100%); }
+  body.theme-lake .bg { background: url('bg-lake.jpg') center / cover no-repeat, radial-gradient(circle at 50% 0%, #ffe8a8 0%, #ffd078 12%, #f2a94e 26%, #2f8fa0 55%, #0d4a58 80%, #062a33 100%); opacity: 1; }
+  body.theme-lake .bg::after { background: radial-gradient(ellipse at 50% 46%, rgba(255, 236, 170, .08) 20%, rgba(6, 34, 42, .72) 92%); }
+  body.theme-lake h1 { color: #ffe8a8; }
+  body.theme-lake .riddle { background: linear-gradient(180deg, rgba(13, 74, 88, .94), rgba(6, 38, 48, .96)); border-color: rgba(255, 224, 150, .85); }
+  body.theme-lake .option { background: rgba(8, 52, 62, .88); border-color: rgba(127, 214, 224, .65); }
+  body.theme-lake .option:hover:not(:disabled) { border-color: #ffe08a; background: rgba(16, 74, 86, .96); }
+  body.theme-lake .hint { color: #ffe08a; }
+  body.theme-lake .progress .star { color: rgba(160, 220, 228, .4); }
+  body.theme-lake .progress .star.done { color: #ffe090; text-shadow: 0 0 14px rgba(255, 224, 144, .9); }
+  body.theme-lake .progress .line { background: rgba(255, 224, 150, .3); }
+  body.theme-lake .win { background: rgba(4, 26, 34, .72); }
+  body.theme-lake .win-card { background: linear-gradient(180deg, rgba(13, 74, 88, .98), rgba(6, 38, 48, .98)); border-color: #ffe08a; box-shadow: 0 18px 60px rgba(255, 224, 150, .3); }
+  body.theme-lake .win-card h2 { color: #ffe8a8; }
+  body.theme-lake .btn { border-color: #ffe08a; background: #ffe08a; color: #07303a; }
+  body.theme-lake .btn:hover { background: #fff4d6; }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+  <h1 id="gameTitle">🦉 Три Загадки Филина</h1>
+  <div class="progress" id="progress">
+    <span class="star" data-i="0">✦</span>
+    <span class="line"></span>
+    <span class="star" data-i="1">✦</span>
+    <span class="line"></span>
+    <span class="star" data-i="2">✦</span>
+  </div>
+  <div class="riddle" id="riddle">
+    <h2 id="question"></h2>
+    <div class="options" id="options"></div>
+    <div class="hint" id="hint"></div>
+  </div>
+</div>
+<div class="win" id="win" hidden>
+  <div class="win-card">
+    <h2 id="winTitle">✦ Филин пропускает ✦</h2>
+    <p id="winText">Дорога к звезде открыта.</p>
+    <button class="btn" id="nextBtn">Продолжить путь →</button>
+  </div>
+</div>
+<script>
+(function () {
+  var RIDDLES_OWL = [
+    { q: 'С неба падает, на ладони тает, землю укрывает. Что это?',
+      options: ['Снег', 'Солнце', 'Свеча'], correct: 0,
+      hint: 'Белое, пушистое, зимой повсюду.' },
+    { q: 'Не огонь, а греет. Не солнце, а светит. Путь в ночи освещает. Что это?',
+      options: ['Луна', 'Звезда', 'Фонарь'], correct: 1,
+      hint: 'Она горит в небе и ведёт путника домой.' },
+    { q: 'Её загадывают, когда падает звезда, и хранят в сердце всю жизнь. Что это?',
+      options: ['Письмо', 'Подарок', 'Мечта'], correct: 2,
+      hint: 'Она живёт в сердце — самая заветная.' }
+  ];
+
+  var RIDDLES_LAKE = [
+    { q: 'Оно блестит, как зеркало, в нём облака купаются, и солнце улыбается, и мостик отражается. Что это?',
+      options: ['Озеро', 'Небо', 'Дорога'], correct: 0,
+      hint: 'Оно лежит в парке и отражает небо и солнце.' },
+    { q: 'В нём пузырьки звенят, играют, из недр земли к нам выбегают. В Кисловодске его все пьют и силу новую берут. Что это?',
+      options: ['Компот', 'Нарзан', 'Лимонад'], correct: 1,
+      hint: 'Целебная минеральная вода с пузырьками.' },
+    { q: 'Круглый, румяный, в пудре сладкой, горячий, ароматный. Кисловодское угощенье — просто объеденье! Что это?',
+      options: ['Пончики', 'Пряник', 'Пирожок'], correct: 0,
+      hint: 'Их пекут в кондитерской и посыпают сахарной пудрой.' }
+  ];
+
+  var RIDDLES = RIDDLES_OWL;
+
+  var THEMES = {
+    owl: {
+      riddles: RIDDLES_OWL,
+      bodyClass: '',
+      title: '🦉 Три Загадки Филина',
+      winTitle: '✦ Филин пропускает ✦',
+      winText: 'Дорога к звезде открыта.',
+      hintPrefix: 'Филин шепчет: ',
+      winBtn: 'Продолжить путь →'
+    },
+    lake: {
+      riddles: RIDDLES_LAKE,
+      bodyClass: 'theme-lake',
+      title: '🌊 Загадки у Озера',
+      winTitle: '✦ Все загадки разгаданы ✦',
+      winText: 'Удача и исполнение желаний с тобой!',
+      hintPrefix: 'Смотритель шепчет: ',
+      winBtn: 'Продолжить путь →'
+    }
+  };
+  var theme = THEMES.owl;
+
+  function pickTheme(config) {
+    config = config || {};
+    var k = String(config.theme || config.gameTheme || '').toLowerCase();
+    if (THEMES[k]) return THEMES[k];
+    var icon = String(config.ctaIcon || '');
+    var title = String(config.title || '') + ' ' + String(config.ctaLabel || '');
+    if (icon.indexOf('🌊') >= 0 || /озер|смотрител|кисловодск/i.test(title)) return THEMES.lake;
+    return THEMES.owl;
+  }
+
+  function applyTheme(t, config) {
+    theme = t || THEMES.owl;
+    RIDDLES = theme.riddles;
+    document.body.className = theme.bodyClass || '';
+    var tt = theme.title;
+    if (theme === THEMES.lake && config && config.title) tt = '🌊 ' + config.title;
+    var el = document.getElementById('gameTitle'); if (el) el.textContent = tt;
+    el = document.getElementById('winTitle'); if (el) el.textContent = theme.winTitle;
+    el = document.getElementById('winText'); if (el) el.textContent = theme.winText;
+    el = document.getElementById('nextBtn'); if (el) el.textContent = theme.winBtn;
+  }
+
+  var riddleEl, questionEl, optionsEl, hintEl, winEl, progressEl, nextBtn;
+  var idx = 0, order = [], wrongThisRound = 0;
+
+  function shuffleOrder() {
+    order = RIDDLES.map(function (_, i) { return i; });
+    for (var i = order.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = order[i]; order[i] = order[j]; order[j] = t;
+    }
+  }
+  function render() {
+    var r = RIDDLES[order[idx]];
+    questionEl.textContent = r.q;
+    hintEl.textContent = '';
+    hintEl.classList.remove('show');
+    optionsEl.innerHTML = '';
+    wrongThisRound = 0;
+    r.options.forEach(function (label, i) {
+      var btn = document.createElement('button');
+      btn.className = 'option';
+      btn.textContent = label;
+      btn.addEventListener('click', function () { answer(i, btn); });
+      optionsEl.appendChild(btn);
+    });
+  }
+  function answer(i, btn) {
+    var r = RIDDLES[order[idx]];
+    if (i === r.correct) {
+      btn.classList.add('correct');
+      Array.prototype.forEach.call(optionsEl.children, function (b) { b.disabled = true; });
+      var star = progressEl.querySelector('[data-i="' + idx + '"]');
+      if (star) star.classList.add('done');
+      setTimeout(nextRiddle, 800);
+    } else {
+      btn.classList.add('wrong');
+      wrongThisRound++;
+      hintEl.textContent = wrongThisRound >= 2
+        ? (theme.hintPrefix || 'Филин шепчет: ') + r.hint
+        : 'Не то… попробуй ещё.';
+      hintEl.classList.add('show');
+      setTimeout(function () { btn.classList.remove('wrong'); }, 500);
+    }
+  }
+  function nextRiddle() {
+    idx++;
+    if (idx >= order.length) {
+      riddleEl.style.display = 'none';
+      winEl.hidden = false;
+      return;
+    }
+    riddleEl.classList.add('leave');
+    setTimeout(function () {
+      render();
+      riddleEl.classList.remove('leave');
+      riddleEl.classList.add('enter');
+      setTimeout(function () { riddleEl.classList.remove('enter'); }, 30);
+    }, 350);
+  }
+  function reset(config) {
+    config = config || {};
+    if (config.theme || config.ctaIcon || config.title) {
+      applyTheme(pickTheme(config), config);
+    }
+    if (config.shuffle === false) {
+      order = RIDDLES.map(function (_, i) { return i; });
+    } else {
+      shuffleOrder();
+    }
+    idx = 0;
+    riddleEl.style.display = '';
+    winEl.hidden = true;
+    Array.prototype.forEach.call(progressEl.children, function (p) {
+      p.classList.remove('done');
+    });
+    render();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    riddleEl = document.getElementById('riddle');
+    questionEl = document.getElementById('question');
+    optionsEl = document.getElementById('options');
+    hintEl = document.getElementById('hint');
+    winEl = document.getElementById('win');
+    progressEl = document.getElementById('progress');
+    nextBtn = document.getElementById('nextBtn');
+
+    nextBtn.addEventListener('click', function () {
+      try { parent.postMessage({ type: 'game:win' }, '*'); } catch (e) {}
+    });
+
+    window.addEventListener('message', function (e) {
+      var msg = e.data || {};
+      if (msg.type === 'game:init') reset(msg.config || {});
+    });
+
+    reset({});
+    try { parent.postMessage({ type: 'game:ready' }, '*'); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

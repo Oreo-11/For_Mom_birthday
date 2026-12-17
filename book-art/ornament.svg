@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-kind="border" viewBox="0 0 600 1260"
+     preserveAspectRatio="none">
+
+  <g data-draw style="--d:0s;--dur:1.8s"
+     fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" stroke-width=".9" vector-effect="non-scaling-stroke"
+          d="M 300,20 L 20,20 L 20,1240 L 300,1240"/>
+    <path pathLength="1" stroke-width=".9" vector-effect="non-scaling-stroke"
+          d="M 300,20 L 580,20 L 580,1240 L 300,1240"/>
+  </g>
+
+  <g data-draw style="--d:.9s;--dur:1.4s"
+     fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" stroke-width="1" vector-effect="non-scaling-stroke"
+          transform="translate(20,20)"
+          d="M 0,170
+             C 8,130 22,90 22,60
+             C 22,35 8,22 6,30
+             C 4,38 16,44 22,36
+             C 30,26 42,22 60,22
+             C 100,22 130,20 170,20"/>
+    <path pathLength="1" stroke-width="1" vector-effect="non-scaling-stroke"
+          transform="translate(580,20) scale(-1,1)"
+          d="M 0,170
+             C 8,130 22,90 22,60
+             C 22,35 8,22 6,30
+             C 4,38 16,44 22,36
+             C 30,26 42,22 60,22
+             C 100,22 130,20 170,20"/>
+    <path pathLength="1" stroke-width="1" vector-effect="non-scaling-stroke"
+          transform="translate(20,1240) scale(1,-1)"
+          d="M 0,170
+             C 8,130 22,90 22,60
+             C 22,35 8,22 6,30
+             C 4,38 16,44 22,36
+             C 30,26 42,22 60,22
+             C 100,22 130,20 170,20"/>
+    <path pathLength="1" stroke-width="1" vector-effect="non-scaling-stroke"
+          transform="translate(580,1240) scale(-1,-1)"
+          d="M 0,170
+             C 8,130 22,90 22,60
+             C 22,35 8,22 6,30
+             C 4,38 16,44 22,36
+             C 30,26 42,22 60,22
+             C 100,22 130,20 170,20"/>
+  </g>
+
+  <g data-draw style="--d:1.7s;--dur:.7s"
+     fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" stroke-width=".85" vector-effect="non-scaling-stroke"
+          d="M 300,1180 C 288,1200 288,1224 300,1236
+             C 312,1224 312,1200 300,1180 Z"/>
+  </g>
+
+  <g class="glint"
+     fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" stroke-width="2.4" stroke-opacity=".85" vector-effect="non-scaling-stroke"
+          d="M 300,20 L 20,20 L 20,1240 L 300,1240"/>
+    <path pathLength="1" stroke-width="2.4" stroke-opacity=".85" vector-effect="non-scaling-stroke"
+          d="M 300,20 L 580,20 L 580,1240 L 300,1240"/>
+  </g>
+</svg>

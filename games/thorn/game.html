@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Игра: Терновник</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    font-family: system-ui, sans-serif; color: #ffe9b0;
+    background: radial-gradient(circle, #10201a 0%, #050a07 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  h1 { font-size: 20px; letter-spacing: 2px; margin: 0 0 10px; text-transform: uppercase; }
+  #counter { font-size: 16px; opacity: .85; margin-bottom: 18px; }
+  #board {
+    position: relative;
+    width: min(88vw, 480px); height: min(55vh, 480px);
+    background: rgba(255,255,255,.02);
+    border: 1px solid rgba(200,160,80,.35);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .target {
+    position: absolute; width: 60px; height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #b3ff7a 0%, #4b7a24 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; cursor: pointer; user-select: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,.4), 0 0 0 2px rgba(180,240,120,.5);
+    transition: transform .1s ease;
+  }
+  .target:active { transform: scale(.85); }
+</style>
+</head>
+<body>
+<h1>🌿 Терновник (заглушка)</h1>
+<div id="counter">Срезано: 0 / 5</div>
+<div id="board"></div>
+<script>
+(function () {
+  var board = document.getElementById('board');
+  var counter = document.getElementById('counter');
+  var need = 5, hit = 0, running = false;
+
+  function spawn() {
+    if (!running) return;
+    board.innerHTML = '';
+    var el = document.createElement('div');
+    el.className = 'target';
+    el.textContent = '🌿';
+    var bw = board.clientWidth - 60, bh = board.clientHeight - 60;
+    el.style.left = Math.max(4, Math.random() * bw) + 'px';
+    el.style.top  = Math.max(4, Math.random() * bh) + 'px';
+    el.addEventListener('click', function () {
+      if (!running) return;
+      hit++;
+      counter.textContent = 'Срезано: ' + hit + ' / ' + need;
+      if (hit >= need) {
+        running = false;
+        parent.postMessage({ type: 'game:win' }, '*');
+      } else {
+        spawn();
+      }
+    }, { once: true });
+    board.appendChild(el);
+  }
+
+  window.addEventListener('message', function (e) {
+    var msg = e.data || {};
+    if (msg.type === 'game:init') {
+      need = (msg.config && msg.config.targets) || 5;
+      hit = 0;
+      counter.textContent = 'Срезано: 0 / ' + need;
+      running = true;
+      setTimeout(spawn, 250);
+    }
+  });
+
+  parent.postMessage({ type: 'game:ready' }, '*');
+})();
+</script>
+</body>
+</html>

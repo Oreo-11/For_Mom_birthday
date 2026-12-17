@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 600" preserveAspectRatio="none"
+     data-kind="envelope-border" data-label="Орнамент">
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 14 14 H 826 V 586 H 14 Z"/>
+    <path d="M 28 28 H 812 V 572 H 28 Z" opacity=".55"/>
+    <path d="M 42 42 H 798 V 558 H 42 Z" opacity=".22"/>
+    <g transform="translate(60,60)"><path d="M 0 -22 L 18 0 L 0 22 L -18 0 Z M 0 -10 L 8 0 L 0 10 L -8 0 Z"/></g>
+    <g transform="translate(780,60)"><path d="M 0 -22 L 18 0 L 0 22 L -18 0 Z M 0 -10 L 8 0 L 0 10 L -8 0 Z"/></g>
+    <g transform="translate(60,540)"><path d="M 0 -22 L 18 0 L 0 22 L -18 0 Z M 0 -10 L 8 0 L 0 10 L -8 0 Z"/></g>
+    <g transform="translate(780,540)"><path d="M 0 -22 L 18 0 L 0 22 L -18 0 Z M 0 -10 L 8 0 L 0 10 L -8 0 Z"/></g>
+    <g transform="translate(420,28)"><path d="M -40 0 H -12 M 12 0 H 40 M 0 -8 L 8 0 L 0 8 L -8 0 Z"/></g>
+    <g transform="translate(420,572)"><path d="M -40 0 H -12 M 12 0 H 40 M 0 -8 L 8 0 L 0 8 L -8 0 Z"/></g>
+    <g transform="translate(28,180)"><path d="M 0 -30 V -12 M 0 12 V 30 M -8 0 L 8 0"/></g>
+    <g transform="translate(28,300)"><path d="M 0 -30 V -12 M 0 12 V 30 M -8 0 L 8 0"/></g>
+    <g transform="translate(28,420)"><path d="M 0 -30 V -12 M 0 12 V 30 M -8 0 L 8 0"/></g>
+    <g transform="translate(812,180)"><path d="M 0 -30 V -12 M 0 12 V 30 M -8 0 L 8 0"/></g>
+    <g transform="translate(812,300)"><path d="M 0 -30 V -12 M 0 12 V 30 M -8 0 L 8 0"/></g>
+    <g transform="translate(812,420)"><path d="M 0 -30 V -12 M 0 12 V 30 M -8 0 L 8 0"/></g>
+    <g transform="translate(42,42)"><path d="M 0 0 L 22 0 M 0 0 L 15.6 15.6 M 0 0 L 0 22"/></g>
+    <g transform="translate(798,42)"><path d="M 0 0 L -22 0 M 0 0 L -15.6 15.6 M 0 0 L 0 22"/></g>
+    <g transform="translate(42,558)"><path d="M 0 0 L 22 0 M 0 0 L 15.6 -15.6 M 0 0 L 0 -22"/></g>
+    <g transform="translate(798,558)"><path d="M 0 0 L -22 0 M 0 0 L -15.6 -15.6 M 0 0 L 0 -22"/></g>
+  </g>
+</svg>

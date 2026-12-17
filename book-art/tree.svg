@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-label="Ёлка (линии)" data-holiday="newyear" data-order="10" viewBox="0 0 400 400"
+     preserveAspectRatio="xMidYMid meet">
+
+  <!-- ═══════════ СТАДИЯ 1 — звезда и ствол ═══════════ -->
+  <g data-stage="1" fill="none" stroke="currentColor"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width=".26" d="M 200,22 L 203,36 L 213,32 L 207,42 L 218,46
+      L 206,48 L 210,60 L 200,52 L 190,60 L 194,48
+      L 182,46 L 193,42 L 187,32 L 197,36 Z"/>
+    <path stroke-width=".15" d="M 200,30 L 200,52 M 188,41 L 212,41 M 193,34 L 207,48 M 207,34 L 193,48"/>
+    <circle stroke-width=".18" cx="200" cy="41" r="1.5"/>
+    <path stroke-width=".20" d="M 196,340 C 196,352 195,362 194,374"/>
+    <path stroke-width=".20" d="M 204,340 C 204,352 205,362 206,374"/>
+    <path stroke-width=".15" d="M 178,374 C 185,369 190,372 194,374
+      M 206,374 C 210,372 215,369 222,374"/>
+    <path stroke-width=".13" d="M 194,374 C 190,378 186,378 184,375 C 183,373 185,371 187,372"/>
+    <path stroke-width=".13" d="M 206,374 C 210,378 214,378 216,375 C 217,373 215,371 213,372"/>
+  </g>
+
+  <!-- ═══════════ СТАДИЯ 2 — контур ═══════════ -->
+  <g data-stage="2" fill="none" stroke="currentColor"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width=".22" d="M 200,64
+      C 196,74 188,88 170,100
+      C 180,108 190,116 193,120
+      C 182,132 164,142 142,152
+      C 152,164 166,174 170,178
+      C 154,192 130,204 100,216
+      C 114,230 136,240 142,244
+      C 122,262 92,280 58,292
+      C 80,308 108,316 118,318
+      C 96,330 68,338 40,340"/>
+    <path stroke-width=".22" transform="translate(400 0) scale(-1 1)"
+      d="M 200,64
+      C 196,74 188,88 170,100
+      C 180,108 190,116 193,120
+      C 182,132 164,142 142,152
+      C 152,164 166,174 170,178
+      C 154,192 130,204 100,216
+      C 114,230 136,240 142,244
+      C 122,262 92,280 58,292
+      C 80,308 108,316 118,318
+      C 96,330 68,338 40,340"/>
+    <path stroke-width=".15" d="M 40,340 C 80,348 130,350 200,350
+      C 270,350 320,348 360,340"/>
+  </g>
+
+  <!-- ═══════════ СТАДИЯ 3 — волна 1 ═══════════ -->
+  <g data-stage="3" data-wave="0" fill="none" stroke="currentColor"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width=".11" d="M 186,80 Q 178,74 174,80
+      M 178,92 Q 168,84 162,92
+      M 192,104 Q 186,96 178,100
+      M 176,116 Q 164,108 156,118
+      M 168,132 Q 158,122 148,132"/>
+    <path stroke-width=".11" transform="translate(400 0) scale(-1 1)"
+      d="M 186,80 Q 178,74 174,80
+      M 178,92 Q 168,84 162,92
+      M 192,104 Q 186,96 178,100
+      M 176,116 Q 164,108 156,118
+      M 168,132 Q 158,122 148,132"/>
+  </g>
+
+  <!-- ═══════════ СТАДИЯ 3 — волна 2 ═══════════ -->
+  <g data-stage="3" data-wave="120" fill="none" stroke="currentColor"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width=".11" d="M 162,148 Q 152,140 142,150
+      M 154,164 Q 142,156 132,166
+      M 142,180 Q 132,172 122,182
+      M 130,198 Q 118,190 108,202
+      M 118,214 Q 106,206 96,218
+      M 108,230 Q 96,222 86,234
+      M 100,244 Q 88,238 78,250"/>
+    <path stroke-width=".11" transform="translate(400 0) scale(-1 1)"
+      d="M 162,148 Q 152,140 142,150
+      M 154,164 Q 142,156 132,166
+      M 142,180 Q 132,172 122,182
+      M 130,198 Q 118,190 108,202
+      M 118,214 Q 106,206 96,218
+      M 108,230 Q 96,222 86,234
+      M 100,244 Q 88,238 78,250"/>
+  </g>
+
+  <!-- ═══════════ СТАДИЯ 3 — волна 3 ═══════════ -->
+  <g data-stage="3" data-wave="240" fill="none" stroke="currentColor"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width=".11" d="M 88,258 Q 74,250 62,262
+      M 76,274 Q 62,266 50,278
+      M 64,290 Q 50,282 38,294
+      M 54,304 Q 40,298 30,310
+      M 70,320 Q 58,314 48,324
+      M 94,332 Q 80,326 68,336"/>
+    <path stroke-width=".11" transform="translate(400 0) scale(-1 1)"
+      d="M 88,258 Q 74,250 62,262
+      M 76,274 Q 62,266 50,278
+      M 64,290 Q 50,282 38,294
+      M 54,304 Q 40,298 30,310
+      M 70,320 Q 58,314 48,324
+      M 94,332 Q 80,326 68,336"/>
+  </g>
+
+  <!-- ═══════════ СТАДИЯ 4 — гирлянда ═══════════ -->
+  <g data-stage="4" fill="none" stroke="currentColor"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width=".4" vector-effect="non-scaling-stroke"
+          d="M 168,116 Q 200,138 232,116"/>
+    <path stroke-width=".4" vector-effect="non-scaling-stroke"
+          d="M 148,178 Q 200,212 252,178"/>
+    <path stroke-width=".4" vector-effect="non-scaling-stroke"
+          d="M 122,252 Q 200,300 278,252"/>
+    <path stroke-width=".4" vector-effect="non-scaling-stroke"
+          d="M 92,330 Q 200,388 308,330"/>
+    <circle fill="currentColor" stroke="none" cx="184" cy="126" r="1.2"/>
+    <circle fill="currentColor" stroke="none" cx="216" cy="126" r="1.2"/>
+    <circle fill="currentColor" stroke="none" cx="174" cy="194" r="1.2"/>
+    <circle fill="currentColor" stroke="none" cx="226" cy="194" r="1.2"/>
+    <circle fill="currentColor" stroke="none" cx="160" cy="275" r="1.2"/>
+    <circle fill="currentColor" stroke="none" cx="240" cy="275" r="1.2"/>
+    <circle fill="currentColor" stroke="none" cx="140" cy="358" r="1.2"/>
+    <circle fill="currentColor" stroke="none" cx="260" cy="358" r="1.2"/>
+    <circle stroke-width=".5" cx="200" cy="130" r="3"/>
+    <circle stroke-width=".5" cx="178" cy="200" r="3.4"/>
+    <circle stroke-width=".5" cx="222" cy="200" r="3.4"/>
+    <circle stroke-width=".5" cx="156" cy="280" r="3.8"/>
+    <circle stroke-width=".5" cx="244" cy="280" r="3.8"/>
+    <circle stroke-width=".5" cx="134" cy="360" r="4.2"/>
+    <circle stroke-width=".5" cx="266" cy="360" r="4.2"/>
+    <circle stroke-width=".5" cx="200" cy="235" r="3"/>
+    <circle stroke-width=".5" cx="200" cy="312" r="3.4"/>
+    <circle stroke-width=".5" cx="200" cy="372" r="3.8"/>
+    <path stroke-width=".35" vector-effect="non-scaling-stroke"
+          d="M 200,142 C 196,148 200,155 200,155 C 200,155 204,148 200,142 Z"/>
+    <path stroke-width=".35" vector-effect="non-scaling-stroke"
+          d="M 200,222 C 196,228 200,235 200,235 C 200,235 204,228 200,222 Z"/>
+    <path stroke-width=".35" vector-effect="non-scaling-stroke"
+          d="M 200,300 C 196,306 200,313 200,313 C 200,313 204,306 200,300 Z"/>
+  </g>
+
+  <!-- ═══════════ СТАДИЯ 5 — розетки, снежинки, подарки, сугроб, искры ═══════════ -->
+  <g data-stage="5" fill="none" stroke="currentColor"
+     stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width=".35" vector-effect="non-scaling-stroke" transform="translate(170 140)">
+      <path d="M 0,0 L 0,-6 M 0,0 L 5,3 M 0,0 L -5,3 M 0,0 L 0,6 M 0,0 L 5,-3 M 0,0 L -5,-3"/>
+    </g>
+    <g stroke-width=".35" vector-effect="non-scaling-stroke" transform="translate(230 140)">
+      <path d="M 0,0 L 0,-6 M 0,0 L 5,3 M 0,0 L -5,3 M 0,0 L 0,6 M 0,0 L 5,-3 M 0,0 L -5,-3"/>
+    </g>
+    <g stroke-width=".35" vector-effect="non-scaling-stroke" transform="translate(140 240)">
+      <path d="M 0,0 L 0,-8 M 0,0 L 7,4 M 0,0 L -7,4 M 0,0 L 0,8 M 0,0 L 7,-4 M 0,0 L -7,-4"/>
+    </g>
+    <g stroke-width=".35" vector-effect="non-scaling-stroke" transform="translate(260 240)">
+      <path d="M 0,0 L 0,-8 M 0,0 L 7,4 M 0,0 L -7,4 M 0,0 L 0,8 M 0,0 L 7,-4 M 0,0 L -7,-4"/>
+    </g>
+    <g stroke-width=".3" vector-effect="non-scaling-stroke" transform="translate(100 80)">
+      <path d="M 0,-4 L 0,4 M -3.5,-2 L 3.5,2 M 3.5,-2 L -3.5,2"/>
+    </g>
+    <g stroke-width=".3" vector-effect="non-scaling-stroke" transform="translate(300 80)">
+      <path d="M 0,-4 L 0,4 M -3.5,-2 L 3.5,2 M 3.5,-2 L -3.5,2"/>
+    </g>
+    <g stroke-width=".3" vector-effect="non-scaling-stroke" transform="translate(75 180)">
+      <path d="M 0,-4 L 0,4 M -3.5,-2 L 3.5,2 M 3.5,-2 L -3.5,2"/>
+    </g>
+    <g stroke-width=".3" vector-effect="non-scaling-stroke" transform="translate(325 180)">
+      <path d="M 0,-4 L 0,4 M -3.5,-2 L 3.5,2 M 3.5,-2 L -3.5,2"/>
+    </g>
+    <g stroke-width=".3" vector-effect="non-scaling-stroke" transform="translate(200 60)">
+      <path d="M 0,-4 L 0,4 M -3.5,-2 L 3.5,2 M 3.5,-2 L -3.5,2"/>
+    </g>
+    <path stroke-width=".4" vector-effect="non-scaling-stroke"
+          d="M 60,366 L 90,366 L 90,384 L 60,384 Z"/>
+    <path stroke-width=".3" vector-effect="non-scaling-stroke"
+          d="M 75,366 L 75,384 M 68,366 C 68,360 82,360 82,366"/>
+    <path stroke-width=".4" vector-effect="non-scaling-stroke"
+          d="M 300,368 L 330,368 L 330,384 L 300,384 Z"/>
+    <path stroke-width=".3" vector-effect="non-scaling-stroke"
+          d="M 315,368 L 315,384 M 308,368 C 308,362 322,362 322,368"/>
+    <path stroke-width=".4" vector-effect="non-scaling-stroke"
+          d="M 175,370 L 205,370 L 205,384 L 175,384 Z"/>
+    <path stroke-width=".3" vector-effect="non-scaling-stroke"
+          d="M 190,370 L 190,384 M 183,370 C 183,364 197,364 197,370"/>
+    <path stroke-width=".35" vector-effect="non-scaling-stroke"
+          d="M 20,384 Q 60,378 100,382 T 200,386 T 300,382 T 380,384"/>
+    <g stroke-width=".35" vector-effect="non-scaling-stroke">
+      <path d="M 150,70 L 150,74 M 148,72 L 152,72"/>
+      <path d="M 250,70 L 250,74 M 248,72 L 252,72"/>
+      <path d="M 120,180 L 120,184 M 118,182 L 122,182"/>
+      <path d="M 280,180 L 280,184 M 278,182 L 282,182"/>
+    </g>
+  </g>
+
+  <!-- ═══════════ EXIT — провожающая история ═══════════ -->
+  <g data-exit fill="none" stroke="currentColor"
+     stroke-linecap="round" stroke-linejoin="round">
+    <g data-exit-step="1" data-exit-draw="950" data-exit-hold="180" data-exit-erase="460">
+      <path stroke-width=".4" vector-effect="non-scaling-stroke"
+            d="M 20,380 Q 70,360 110,340 Q 155,315 180,285 Q 205,255 225,225"/>
+    </g>
+    <g data-exit-step="2" data-exit-draw="1000" data-exit-hold="200" data-exit-erase="460">
+      <path stroke-width=".5" vector-effect="non-scaling-stroke"
+            d="M 60,340 L 60,255"/>
+      <path stroke-width=".4" vector-effect="non-scaling-stroke"
+            d="M 48,240 L 72,240 L 72,255 L 48,255 Z"/>
+      <circle stroke-width=".4" cx="60" cy="247" r="3"/>
+      <path stroke-width=".3" vector-effect="non-scaling-stroke"
+            d="M 44,340 L 76,340"/>
+    </g>
+    <g data-exit-step="3" data-exit-draw="900" data-exit-hold="200" data-exit-erase="460">
+      <path stroke-width=".4" vector-effect="non-scaling-stroke"
+            d="M 120,315 L 168,315 L 168,308 L 180,308 L 180,320 L 120,320 Z"/>
+      <path stroke-width=".35" vector-effect="non-scaling-stroke"
+            d="M 115,325 L 188,325"/>
+      <path stroke-width=".3" vector-effect="non-scaling-stroke"
+            d="M 130,300 L 130,315 M 155,300 L 155,315"/>
+    </g>
+    <g data-exit-step="4" data-exit-draw="1100" data-exit-hold="220" data-exit-erase="500">
+      <path stroke-width=".45" vector-effect="non-scaling-stroke"
+            d="M 215,265 L 260,225 L 305,265"/>
+      <path stroke-width=".45" vector-effect="non-scaling-stroke"
+            d="M 222,265 L 222,340 L 298,340 L 298,265"/>
+      <path stroke-width=".35" vector-effect="non-scaling-stroke"
+            d="M 282,232 L 282,215 L 292,215 L 292,242"/>
+      <circle stroke-width=".4" cx="260" cy="295" r="8"/>
+      <path stroke-width=".3" vector-effect="non-scaling-stroke"
+            d="M 260,287 L 260,303 M 252,295 L 268,295"/>
+      <path stroke-width=".4" vector-effect="non-scaling-stroke"
+            d="M 246,340 L 246,320 L 274,320 L 274,340"/>
+    </g>
+    <g data-exit-step="5" data-exit-draw="1000" data-exit-hold="500" data-exit-erase="700">
+      <path stroke-width=".5" vector-effect="non-scaling-stroke"
+            d="M 340,55 A 22,22 0 1,0 340,99 A 17,17 0 1,1 340,55 Z"/>
+      <g stroke-width=".35" vector-effect="non-scaling-stroke">
+        <path d="M 300,40 L 300,46 M 297,43 L 303,43"/>
+        <path d="M 370,120 L 370,126 M 367,123 L 373,123"/>
+        <path d="M 320,140 L 320,144 M 318,142 L 322,142"/>
+        <path d="M 60,60 L 60,66 M 57,63 L 63,63"/>
+        <path d="M 100,110 L 100,114 M 98,112 L 102,112"/>
+      </g>
+    </g>
+  </g>
+
+</svg>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Игра: Название</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0a0a; color: #eee;
+               font-family: system-ui, sans-serif;
+               display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<div>Игра (пока пусто)</div>
+<script>
+(function () {
+  // 1. сообщить, что готовы принимать конфиг
+  parent.postMessage({ type: 'game:ready' }, '*');
+
+  // 2. принять конфиг из книги
+  window.addEventListener('message', function (e) {
+    var msg = e.data || {};
+    if (msg.type === 'game:init') {
+      // msg.config — параметры из page.gameConfig
+      // → запускай свою игру здесь
+    }
+  });
+
+  // 3. сообщить о победе/поражении:
+  // parent.postMessage({ type: 'game:win' }, '*');
+  // parent.postMessage({ type: 'game:lose' }, '*');
+})();
+</script>
+</body>
+</html>

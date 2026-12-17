@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 600" preserveAspectRatio="none"
+     data-kind="envelope-border" data-label="Снег">
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 14 14 H 826 V 586 H 14 Z"/>
+    <path d="M 28 28 H 812 V 572 H 28 Z" opacity=".5"/>
+    <g transform="translate(70,70)"><path d="M 0 -42 V 42 M -37 -21 L 37 21 M -37 21 L 37 -21"/><path d="M -16 -32 L 0 -42 L 16 -32 M -16 32 L 0 42 L 16 32 M -32 -16 L -42 0 L -32 16 M 32 -16 L 42 0 L 32 16"/></g>
+    <g transform="translate(770,70)"><path d="M 0 -42 V 42 M -37 -21 L 37 21 M -37 21 L 37 -21"/><path d="M -16 -32 L 0 -42 L 16 -32 M -16 32 L 0 42 L 16 32 M -32 -16 L -42 0 L -32 16 M 32 -16 L 42 0 L 32 16"/></g>
+    <g transform="translate(70,530)"><path d="M 0 -42 V 42 M -37 -21 L 37 21 M -37 21 L 37 -21"/><path d="M -16 -32 L 0 -42 L 16 -32 M -16 32 L 0 42 L 16 32 M -32 -16 L -42 0 L -32 16 M 32 -16 L 42 0 L 32 16"/></g>
+    <g transform="translate(770,530)"><path d="M 0 -42 V 42 M -37 -21 L 37 21 M -37 21 L 37 -21"/><path d="M -16 -32 L 0 -42 L 16 -32 M -16 32 L 0 42 L 16 32 M -32 -16 L -42 0 L -32 16 M 32 -16 L 42 0 L 32 16"/></g>
+    <g transform="translate(280,28)"><path d="M 0 -10 V 10 M -9 -5 L 9 5 M -9 5 L 9 -5"/></g>
+    <g transform="translate(420,28)"><path d="M 0 -10 V 10 M -9 -5 L 9 5 M -9 5 L 9 -5"/></g>
+    <g transform="translate(560,28)"><path d="M 0 -10 V 10 M -9 -5 L 9 5 M -9 5 L 9 -5"/></g>
+    <g transform="translate(280,572)"><path d="M 0 -10 V 10 M -9 -5 L 9 5 M -9 5 L 9 -5"/></g>
+    <g transform="translate(420,572)"><path d="M 0 -10 V 10 M -9 -5 L 9 5 M -9 5 L 9 -5"/></g>
+    <g transform="translate(560,572)"><path d="M 0 -10 V 10 M -9 -5 L 9 5 M -9 5 L 9 -5"/></g>
+    <g transform="translate(28,160)"><path d="M -8 0 H 8 M -4 -8 V 8 M -6 -4 L 6 4 M -6 4 L 6 -4"/></g>
+    <g transform="translate(28,300)"><path d="M -8 0 H 8 M -4 -8 V 8 M -6 -4 L 6 4 M -6 4 L 6 -4"/></g>
+    <g transform="translate(28,440)"><path d="M -8 0 H 8 M -4 -8 V 8 M -6 -4 L 6 4 M -6 4 L 6 -4"/></g>
+    <g transform="translate(812,160)"><path d="M -8 0 H 8 M -4 -8 V 8 M -6 -4 L 6 4 M -6 4 L 6 -4"/></g>
+    <g transform="translate(812,300)"><path d="M -8 0 H 8 M -4 -8 V 8 M -6 -4 L 6 4 M -6 4 L 6 -4"/></g>
+    <g transform="translate(812,440)"><path d="M -8 0 H 8 M -4 -8 V 8 M -6 -4 L 6 4 M -6 4 L 6 -4"/></g>
+  </g>
+</svg>

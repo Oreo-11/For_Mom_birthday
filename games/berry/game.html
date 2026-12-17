@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Игра: Малина</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    font-family: system-ui, sans-serif; color: #fff0d8;
+    background: radial-gradient(circle, #1a0c10 0%, #050203 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px;
+  }
+  h1 { font-size: 20px; letter-spacing: 2px; margin: 0; text-transform: uppercase; }
+  #counter { font-size: 16px; opacity: .85; }
+  #basket {
+    font-size: 84px; cursor: pointer; user-select: none;
+    filter: drop-shadow(0 4px 12px rgba(180,40,60,.55));
+    transition: transform .1s ease;
+  }
+  #basket:active { transform: scale(.9); }
+</style>
+</head>
+<body>
+<h1>🍓 Малиновый дозор (заглушка)</h1>
+<div id="counter">Собрано: 0 / 8</div>
+<div id="basket">🧺</div>
+<script>
+(function () {
+  var counter = document.getElementById('counter');
+  var basket = document.getElementById('basket');
+  var need = 8, got = 0;
+
+  basket.addEventListener('click', function () {
+    got++;
+    counter.textContent = 'Собрано: ' + got + ' / ' + need;
+    if (got >= need) {
+      basket.style.pointerEvents = 'none';
+      parent.postMessage({ type: 'game:win' }, '*');
+    }
+  });
+
+  window.addEventListener('message', function (e) {
+    var msg = e.data || {};
+    if (msg.type === 'game:init') {
+      need = (msg.config && msg.config.berries) || 8;
+      got = 0;
+      counter.textContent = 'Собрано: 0 / ' + need;
+      basket.style.pointerEvents = 'auto';
+    }
+  });
+
+  parent.postMessage({ type: 'game:ready' }, '*');
+})();
+</script>
+</body>
+</html>
