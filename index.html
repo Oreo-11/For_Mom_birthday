@@ -817,7 +817,8 @@ body[data-cover="velvet"] { --cover-ink:#d4af37; }
 <div class="fullscreen-game-overlay" id="gameHostOverlay">
   <iframe id="gameHostFrame" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
 </div>
-<script src="./games/host.js"></script>
+<script>try{if(location.protocol==="file:"||/\.github\.io$/i.test(location.hostname))window../games/="games/";}catch(e){}</script>
+<script src="./games/host.js" onerror="var s=document.createElement('script');s.src='games/host.js';document.head.appendChild(s);"></script>
 <script>window.BORDERS_BASE = "./borders/";</script>
 
 <!-- ===== ШАБЛОН: SVG-портрет ===== -->
@@ -1929,7 +1930,15 @@ function scheduleCoverTitle() {
   if (cr) cr.setAttribute("width", "0");
 
   /* ждём delay, потом пишем draw мс */
-  setTimeout(function () {
+    /* если магическая надпись есть — родной свип не нужен */
+  try {
+    var _MC = window.__magicCover;
+    if (_MC && typeof _MC.lettering === "function") {
+      var _ld = _MC.lettering();
+      if (_ld && _ld.cover && _ld.cover.paths && _ld.cover.paths.length) return;
+    }
+  } catch (e) {}
+setTimeout(function () {
     playCoverTitleWrite({ duration: draw });
   }, delay);
 }
@@ -3516,7 +3525,7 @@ window.BgMusic = (function () {
     return ok;
   }
   if (!tick()) {
-    var n = 0, t = setInterval(function () { if (tick() || ++n > 80) clearInterval(t); }, 150);
+    var n = 0, t = setInterval(function () { if (tick() || ++n > 20) clearInterval(t); }, 150);
   }
   try { window.addEventListener("load", tick); } catch (e) {}
 })();

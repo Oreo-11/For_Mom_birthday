@@ -447,7 +447,7 @@ function letteringNow() {
 
   function ensureOverlay() {
     if (!state.host) return;
-    if (state.overlay && state.overlay.isConnected && state.overlay.parentElement === state.host) { recolor(); return; }
+    if (state.overlay && state.overlay.isConnected && state.overlay.parentElement === state.host) { return; }
     if (state.overlay && state.overlay.parentElement) state.overlay.parentElement.removeChild(state.overlay);
     var stale = document.getElementById("magicCoverTitle");
     if (stale && stale.parentElement) stale.parentElement.removeChild(stale);
@@ -511,6 +511,7 @@ function letteringNow() {
     state.g = g;
     state.paths = paths;
     state.ink = null;
+    state.lastGeom = "";
   }
 
   function measureInk() {
@@ -553,6 +554,7 @@ function letteringNow() {
   function hideOrig() {
     var el = state.orig;
     if (!el) return;
+    if (el.__mcHidden) return;
     try {
       var cs = getComputedStyle(el);
       if (cs.visibility === "hidden" && num(cs.opacity, 1) === 0) return;
@@ -560,6 +562,7 @@ function letteringNow() {
     el.style.setProperty("visibility", "hidden", "important");
     el.style.setProperty("opacity", "0", "important");
     el.style.setProperty("pointer-events", "none", "important");
+    el.__mcHidden = true;
   }
 
   /* --------------------------------------------- точки контура обложки ---- */
@@ -779,7 +782,7 @@ function letteringNow() {
     var pkey = Math.round(m.w) + "x" + Math.round(m.h) + "|" + inkSig(m);
     if (pkey !== state.ptsKey) {
       state.ptsKey = pkey;
-      state.pts = collectAllPoints(m);
+      state.pts = null;
       state.fitKey = "";
     }
 
@@ -788,7 +791,7 @@ function letteringNow() {
     if (!(ar > 0.02)) ar = 0.3;
 
     var fkey = Math.round(t.w) + "," + Math.round(t.cx) + "," + Math.round(t.cy) + "," +
-      Math.round(m.w) + "," + Math.round(m.h) + "," + (state.pts ? state.pts.length : 0) + "," +
+      Math.round(m.w) + "," + Math.round(m.h) + "," + 0 + "," +
       Math.round(ar * 1000);
     if (fkey !== state.fitKey || !state.fit) {
       state.fitKey = fkey;
@@ -820,11 +823,15 @@ function letteringNow() {
     var left = fit2.cx - (ink.x + ink.w / 2 - vb[0]) * scale - (state.host.clientLeft || 0);
     var top = fit2.cy - (ink.y + ink.h / 2 - vb[1]) * scale - (state.host.clientTop || 0);
 
+    var gw = vb[2] * scale, gh = vb[3] * scale, gl = r1(left), gt = r1(top);
+    var gkey = gw + "|" + gh + "|" + gl + "|" + gt;
+    if (gkey === state.lastGeom) return;
+    state.lastGeom = gkey;
     var svg = state.overlay;
-    svg.style.width = (vb[2] * scale) + "px";
-    svg.style.height = (vb[3] * scale) + "px";
-    svg.style.left = r1(left) + "px";
-    svg.style.top = r1(top) + "px";
+    svg.style.width = gw + "px";
+    svg.style.height = gh + "px";
+    svg.style.left = gl + "px";
+    svg.style.top = gt + "px";
   }
 
   /* ----------------------------------------------------------- отрисовка -- */
@@ -832,25 +839,24 @@ function letteringNow() {
   function playPaths(ms) {
     var paths = state.paths;
     if (!paths || !paths.length) return;
-
     var order = [], groups = {}, i;
     for (i = 0; i < paths.length; i++) {
       var k = paths[i].getAttribute("data-stage") || "0";
       if (!groups[k]) { groups[k] = []; order.push(k); }
       groups[k].push(paths[i]);
+      paths[i].__shown = false;
+      paths[i].__done = false;
+      paths[i].__off = "";
     }
     var m = order.length;
     var stagger = m <= 1 ? 0 : Math.max(16, ms / (m + 0.6));
     var dur = m <= 1 ? ms : Math.min(ms, Math.max(150, stagger * 1.45));
-
     var t0 = performance.now();
     var seq = ++state.seq;
-
     for (i = 0; i < paths.length; i++) {
       paths[i].style.setProperty("stroke-dashoffset", "1000", "important");
       paths[i].style.setProperty("opacity", "0", "important");
     }
-
     function frame() {
       if (seq !== state.seq) return;
       var t = performance.now() - t0;
@@ -858,17 +864,24 @@ function letteringNow() {
       for (var s = 0; s < m; s++) {
         var local = (t - s * stagger) / dur;
         if (local < 1) allDone = false;
-        if (local < 0) local = 0;
-        if (local > 1) local = 1;
-        var kk = 0.5 - Math.cos(Math.PI * local) / 2;
-        var off = 1000 * (1 - kk);
-        var arr = groups[order[s]];
-        for (var j = 0; j < arr.length; j++) {
-          var el = arr[j];
-          if (t >= s * stagger) {
-            el.style.setProperty("opacity", "1", "important");
-            el.style.setProperty("stroke-dashoffset", off.toFixed(2), "important");
+        if (local < 0) continue;
+        var arr = groups[order[s]], j, el;
+        if (local >= 1) {
+          for (j = 0; j < arr.length; j++) {
+            el = arr[j];
+            if (el.__done) continue;
+            el.__done = true;
+            if (!el.__shown) { el.__shown = true; el.style.setProperty("opacity", "1", "important"); }
+            el.style.setProperty("stroke-dashoffset", "0", "important");
           }
+          continue;
+        }
+        var kk = 0.5 - Math.cos(Math.PI * local) / 2;
+        var off = (1000 * (1 - kk)).toFixed(1);
+        for (j = 0; j < arr.length; j++) {
+          el = arr[j];
+          if (!el.__shown) { el.__shown = true; el.style.setProperty("opacity", "1", "important"); }
+          if (el.__off !== off) { el.__off = off; el.style.setProperty("stroke-dashoffset", off, "important"); }
         }
       }
       if (!allDone) {
@@ -912,25 +925,27 @@ function letteringNow() {
 
   function tick() {
     if (!state.started || state.done) return;
-
     refreshRefs(false);
     if (state.host) ensureOverlay();
     if (state.overlay && !state.ink) measureInk();
     if (state.orig && state.orig.isConnected) hideOrig();
-
     if (state.overlay && state.ink && state.host) {
       if (!state.target) buildTarget(hostMetrics());
       if (state.target) layout();
     }
-
-    if (performance.now() >= dueAt()) {
-      if (!state.target && state.host && state.overlay && state.ink) {
-        buildTarget(hostMetrics());
-        if (state.target) layout();
-      }
-      if (state.target) { scheduleDraw(); return; }
+    var wait = dueAt() - performance.now();
+    if (wait > 0) {
+      if (state.waitTimer) clearTimeout(state.waitTimer);
+      state.waitTimer = setTimeout(function () { state.waitTimer = null; tick(); }, wait + 24);
+      return;
     }
-    requestAnimationFrame(tick);
+    if (!state.target && state.host && state.overlay && state.ink) {
+      buildTarget(hostMetrics());
+      if (state.target) layout();
+    }
+    if (state.target) { scheduleDraw(); return; }
+    if (state.waitTimer) clearTimeout(state.waitTimer);
+    state.waitTimer = setTimeout(function () { state.waitTimer = null; tick(); }, 120);
   }
 
   function startGuard() {

@@ -7,7 +7,7 @@
    ========================================================= */
 (function () {
   var overlay = null, frame = null;
-  var GAMES_BASE = window.__GAMES_BASE__ || '/api/games/';
+  var GAMES_BASE = window.__GAMES_BASE__ || (location.protocol === "file:" || /\.github\.io$/i.test(location.hostname) ? "games/" : "/api/games/");
   var currentResolve = null, currentId = null, configs = {};
 
   function ensureDom() {
