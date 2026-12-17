@@ -652,6 +652,13 @@ body[data-cover="goldberry"] { --cover-gold:#f2c96b; }
 body[data-cover="velvet"] { --cover-ink:#d4af37; }
 </style>
 
+
+<style id="page-frame-grow">
+/* ===== РАМКА ТЯНЕТСЯ ВМЕСТЕ С ТЕКСТОМ ===== */
+.page-front > .page-inner { position: relative; width: 100%; min-height: 100%; display: flex; flex-direction: column; }
+.page-front > .page-inner > .page-content { flex: 1 0 auto; min-height: 0; box-sizing: border-box; padding: 30px 34px 84px; }
+.page-front > .page-inner[data-border="none"] > .page-content { padding: 22px 20px 80px; }
+</style>
 <script>
 (function () {
   var ARTS = {"arts": []};
@@ -2129,7 +2136,7 @@ function renderPage(p, n, data) {
       .join('');
 
   el.innerHTML =
-    `<div class="page-front">${inner}<div class="page-frame">${cornerSvg}</div></div>` +
+    `<div class="page-front"><div class="page-inner" data-border="${th.border || 'none'}">${inner}<div class="page-frame">${cornerSvg}</div></div></div>` +
     `<div class="page-back"></div>`;
     if (th.border && !BASE_BORDERS.includes(th.border)) {
     const frame = el.querySelector('.page-frame');
@@ -2137,7 +2144,7 @@ function renderPage(p, n, data) {
       loadBorderSvg(th.border).then(svg => {
         if (!svg || !frame.isConnected) return;
         frame.insertAdjacentHTML('afterbegin',
-          svg.replace(/<svg\b/, '<svg class="br-svg"'));
+          (function(x){var m=x.replace(/<svg\b/, '<svg class="br-svg"');if(!/preserveAspectRatio\s*=/i.test(m.slice(0,600)))m=m.replace(/<svg\b/,'<svg preserveAspectRatio="none"');return m;})(svg));
       });
     }
   }
