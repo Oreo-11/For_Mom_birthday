@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1260" preserveAspectRatio="none">
+  <rect x="30" y="30" width="540" height="1200" fill="none" stroke="#f3cc73" stroke-width="1" opacity="0.35"/>
+  <rect x="50" y="80" width="500" height="1100" fill="none" stroke="#f3cc73" stroke-width="0.5" opacity="0.4"/>
+  <g fill="#1a3a5c" opacity="0.65">
+    <polygon points="30,30 90,30 60,100"/><polygon points="80,30 140,30 110,110"/>
+    <polygon points="130,30 190,30 160,120"/><polygon points="180,30 240,30 210,130"/>
+    <polygon points="230,30 290,30 270,140"/><polygon points="310,30 370,30 390,140"/>
+    <polygon points="360,30 420,30 450,130"/><polygon points="410,30 470,30 490,120"/>
+    <polygon points="460,30 520,30 540,110"/><polygon points="510,30 570,30 540,100"/>
+  </g>
+  <g fill="#f3cc73" opacity="0.65">
+    <polygon points="30,30 60,30 45,95"/><polygon points="80,30 110,30 95,105"/>
+    <polygon points="130,30 160,30 145,115"/><polygon points="180,30 210,30 195,125"/>
+    <polygon points="230,30 260,30 245,135"/><polygon points="340,30 370,30 355,135"/>
+    <polygon points="390,30 420,30 405,125"/><polygon points="440,30 470,30 455,115"/>
+    <polygon points="490,30 520,30 505,105"/><polygon points="540,30 570,30 555,95"/>
+  </g>
+  <g fill="#1a3a5c" opacity="0.65">
+    <polygon points="30,1230 90,1230 60,1160"/><polygon points="80,1230 140,1230 110,1150"/>
+    <polygon points="130,1230 190,1230 160,1140"/><polygon points="180,1230 240,1230 210,1130"/>
+    <polygon points="230,1230 290,1230 260,1120"/><polygon points="310,1230 370,1230 340,1120"/>
+    <polygon points="360,1230 420,1230 390,1130"/><polygon points="410,1230 470,1230 440,1140"/>
+    <polygon points="460,1230 520,1230 490,1150"/><polygon points="510,1230 570,1230 540,1160"/>
+  </g>
+  <g fill="#f3cc73" opacity="0.65">
+    <polygon points="30,1230 60,1230 45,1170"/><polygon points="80,1230 110,1230 95,1160"/>
+    <polygon points="130,1230 160,1230 145,1150"/><polygon points="180,1230 210,1230 195,1140"/>
+    <polygon points="230,1230 260,1230 245,1130"/><polygon points="340,1230 370,1230 355,1130"/>
+    <polygon points="390,1230 420,1230 405,1140"/><polygon points="440,1230 470,1230 455,1150"/>
+    <polygon points="490,1230 520,1230 505,1160"/><polygon points="540,1230 570,1230 555,1170"/>
+  </g>
+</svg>

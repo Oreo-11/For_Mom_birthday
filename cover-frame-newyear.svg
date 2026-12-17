@@ -1,0 +1,160 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 600 1260"
+  preserveAspectRatio="none"
+  data-kind="border"
+  data-label="Зимняя рамка с аркой (линии)"
+  data-holiday="newyear"
+  data-order="10"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round">
+
+  <!-- STAGE 1 : двойной контур и угловые скобы -->
+  <g
+    data-stage="1"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+
+    <rect x="16" y="16" width="568" height="1228" rx="26" />
+    <rect x="36" y="36" width="528" height="1188" rx="18" stroke-width="1.2" opacity=".8" />
+
+    <path d="M 52 104 L 52 52 L 104 52" stroke-width="1.6" />
+    <path d="M 548 104 L 548 52 L 496 52" stroke-width="1.6" />
+    <path d="M 52 1156 L 52 1208 L 104 1208" stroke-width="1.6" />
+    <path d="M 548 1156 L 548 1208 L 496 1208" stroke-width="1.6" />
+
+    <circle cx="36" cy="36" r="3.4" stroke-width="1.4" />
+    <circle cx="564" cy="36" r="3.4" stroke-width="1.4" />
+    <circle cx="36" cy="1224" r="3.4" stroke-width="1.4" />
+    <circle cx="564" cy="1224" r="3.4" stroke-width="1.4" />
+  </g>
+
+  <!-- STAGE 2 : верхняя арка и звезда -->
+  <g
+    data-stage="2"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.9"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+
+    <path d="M 206 196 C 226 118 374 118 394 196" />
+    <path d="M 220 196 C 238 134 362 134 380 196" stroke-width="1.2" opacity=".8" />
+
+    <path d="M 300 82 L 306.3 101.9 L 324.7 99.9 L 310.5 114.9 L 315.3 129.1
+             L 300 121 L 284.7 129.1 L 289.5 114.9 L 275.3 99.9 L 293.7 101.9 Z"
+          stroke-width="2.1" />
+
+    <path d="M 206 196 C 190 196 184 182 196 174" stroke-width="1.5" />
+    <path d="M 394 196 C 410 196 416 182 404 174" stroke-width="1.5" />
+
+    <circle cx="174" cy="206" r="3" stroke-width="1.3" />
+    <circle cx="426" cy="206" r="3" stroke-width="1.3" />
+
+    <path d="M 300 138 L 307 146 L 300 154 L 293 146 Z" stroke-width="1.3" />
+  </g>
+
+  <!-- STAGE 3 : четыре угловых завитка -->
+  <g
+    data-stage="3"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.7"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+
+    <path d="M 36 152 C 36 118 60 94 94 94 C 112 94 124 82 124 66" />
+    <path d="M 564 152 C 564 118 540 94 506 94 C 488 94 476 82 476 66" />
+    <path d="M 36 1108 C 36 1142 60 1166 94 1166 C 112 1166 124 1178 124 1194" />
+    <path d="M 564 1108 C 564 1142 540 1166 506 1166 C 488 1166 476 1178 476 1194" />
+
+    <circle cx="124" cy="66" r="3" stroke-width="1.3" />
+    <circle cx="476" cy="66" r="3" stroke-width="1.3" />
+    <circle cx="124" cy="1194" r="3" stroke-width="1.3" />
+    <circle cx="476" cy="1194" r="3" stroke-width="1.3" />
+
+    <path d="M 76 66 L 85 75 L 76 84 L 67 75 Z" stroke-width="1.2" />
+    <path d="M 524 66 L 533 75 L 524 84 L 515 75 Z" stroke-width="1.2" />
+    <path d="M 76 1176 L 85 1185 L 76 1194 L 67 1185 Z" stroke-width="1.2" />
+    <path d="M 524 1176 L 533 1185 L 524 1194 L 515 1185 Z" stroke-width="1.2" />
+  </g>
+
+  <!-- STAGE 4 : боковые лозы с ягодами -->
+  <g
+    data-stage="4"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.7"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+
+    <path d="M 36 430 C 74 430 74 392 108 392 C 142 392 142 438 176 438" />
+    <path d="M 36 830 C 74 830 74 792 108 792 C 142 792 142 838 176 838" />
+    <path d="M 564 430 C 526 430 526 392 492 392 C 458 392 458 438 424 438" />
+    <path d="M 564 830 C 526 830 526 792 492 792 C 458 792 458 838 424 838" />
+
+    <circle cx="76" cy="406" r="3.4" stroke-width="1.2" />
+    <circle cx="128" cy="424" r="3.4" stroke-width="1.2" />
+    <circle cx="76" cy="806" r="3.4" stroke-width="1.2" />
+    <circle cx="128" cy="824" r="3.4" stroke-width="1.2" />
+
+    <circle cx="524" cy="406" r="3.4" stroke-width="1.2" />
+    <circle cx="472" cy="424" r="3.4" stroke-width="1.2" />
+    <circle cx="524" cy="806" r="3.4" stroke-width="1.2" />
+    <circle cx="472" cy="824" r="3.4" stroke-width="1.2" />
+  </g>
+
+  <!-- STAGE 5 : нижняя гирлянда с лентами -->
+  <g
+    data-stage="5"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.9"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+
+    <path d="M 206 1064 C 226 1142 374 1142 394 1064" />
+    <path d="M 220 1064 C 238 1126 362 1126 380 1064" stroke-width="1.2" opacity=".8" />
+
+    <path d="M 300 1144 L 311 1156 L 300 1168 L 289 1156 Z" stroke-width="1.8" />
+    <circle cx="300" cy="1182" r="3.2" stroke-width="1.3" />
+
+    <path d="M 289 1156 C 276 1172 262 1180 248 1182" stroke-width="1.4" />
+    <path d="M 311 1156 C 324 1172 338 1180 352 1182" stroke-width="1.4" />
+
+    <path d="M 248 1175 L 255 1182 L 248 1189 L 241 1182 Z" stroke-width="1.2" />
+    <path d="M 352 1175 L 359 1182 L 352 1189 L 345 1182 Z" stroke-width="1.2" />
+  </g>
+
+  <!-- STAGE 6 : искры по полю рамки -->
+  <g
+    data-stage="6"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.4"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+
+    <path d="M 300 225 L 302.4 233.6 L 311 236 L 302.4 238.4 L 300 247
+             L 297.6 238.4 L 289 236 L 297.6 233.6 Z" />
+    <path d="M 120 551 L 122 558 L 129 560 L 122 562 L 120 569
+             L 118 562 L 111 560 L 118 558 Z" />
+    <path d="M 480 551 L 482 558 L 489 560 L 482 562 L 480 569
+             L 478 562 L 471 560 L 478 558 Z" />
+    <path d="M 120 691 L 122 698 L 129 700 L 122 702 L 120 709
+             L 118 702 L 111 700 L 118 698 Z" />
+    <path d="M 480 691 L 482 698 L 489 700 L 482 702 L 480 709
+             L 478 702 L 471 700 L 478 698 Z" />
+    <path d="M 300 989 L 302.4 997.6 L 311 1000 L 302.4 1002.4 L 300 1011
+             L 297.6 1002.4 L 289 1000 L 297.6 997.6 Z" />
+    <path d="M 90 943 L 91.5 948.5 L 97 950 L 91.5 951.5 L 90 957
+             L 88.5 951.5 L 83 950 L 88.5 948.5 Z" />
+    <path d="M 510 943 L 511.5 948.5 L 517 950 L 511.5 951.5 L 510 957
+             L 508.5 951.5 L 503 950 L 508.5 948.5 Z" />
+  </g>
+</svg>

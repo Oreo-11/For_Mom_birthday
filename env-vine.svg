@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 600" preserveAspectRatio="none"
+     data-kind="envelope-border" data-label="Лоза">
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 14 14 H 826 V 586 H 14 Z"/>
+    <path d="M 28 28 H 812 V 572 H 28 Z" opacity=".5"/>
+    <path d="M 60 28 C 80 16 100 28 120 28 C 140 28 160 40 180 28 C 200 16 220 28 240 28 C 260 28 280 40 300 28 C 320 16 340 28 360 28 C 380 28 400 40 420 28 C 440 16 460 28 480 28 C 500 28 520 40 540 28 C 560 16 580 28 600 28 C 620 28 640 40 660 28 C 680 16 700 28 720 28 C 740 28 760 40 780 28"/>
+    <path d="M 60 572 C 80 584 100 572 120 572 C 140 572 160 560 180 572 C 200 584 220 572 240 572 C 260 572 280 560 300 572 C 320 584 340 572 360 572 C 380 572 400 560 420 572 C 440 584 460 572 480 572 C 500 572 520 560 540 572 C 560 584 580 572 600 572 C 620 572 640 560 660 572 C 680 584 700 572 720 572 C 740 572 760 560 780 572"/>
+    <path d="M 28 90 C 16 110 28 130 28 150 C 28 170 40 190 28 210 C 16 230 28 250 28 270 C 28 290 40 310 28 330 C 16 350 28 370 28 390 C 28 410 40 430 28 450 C 16 470 28 490 28 510"/>
+    <path d="M 812 90 C 824 110 812 130 812 150 C 812 170 800 190 812 210 C 824 230 812 250 812 270 C 812 290 800 310 812 330 C 824 350 812 370 812 390 C 812 410 800 430 812 450 C 824 470 812 490 812 510"/>
+    <g transform="translate(28,28)"><path d="M 24 0 C 6 0 0 6 0 24 C 12 24 20 16 24 4"/></g>
+    <g transform="translate(812,28)"><path d="M -24 0 C -6 0 0 6 0 24 C -12 24 -20 16 -24 4"/></g>
+    <g transform="translate(28,572)"><path d="M 24 0 C 6 0 0 -6 0 -24 C 12 -24 20 -16 24 -4"/></g>
+    <g transform="translate(812,572)"><path d="M -24 0 C -6 0 0 -6 0 -24 C -12 -24 -20 -16 -24 -4"/></g>
+    <g transform="translate(120,28) rotate(50)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+    <g transform="translate(240,28) rotate(-50)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+    <g transform="translate(360,28) rotate(50)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+    <g transform="translate(480,28) rotate(-50)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+    <g transform="translate(600,28) rotate(50)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+    <g transform="translate(720,28) rotate(-50)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+    <g transform="translate(120,572) rotate(130)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+    <g transform="translate(240,572) rotate(-130)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+    <g transform="translate(360,572) rotate(130)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+    <g transform="translate(480,572) rotate(-130)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+    <g transform="translate(600,572) rotate(130)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+    <g transform="translate(720,572) rotate(-130)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+    <g transform="translate(28,160) rotate(30)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+    <g transform="translate(28,300) rotate(-30)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+    <g transform="translate(28,440) rotate(30)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+    <g transform="translate(812,160) rotate(-30)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+    <g transform="translate(812,300) rotate(30)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+    <g transform="translate(812,440) rotate(-30)"><path d="M 0 0 C -6 -8 -14 -8 -20 0 C -14 8 -6 8 0 0 Z" fill="currentColor" fill-opacity=".18"/></g>
+  </g>
+</svg>

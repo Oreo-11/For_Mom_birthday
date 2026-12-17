@@ -2347,13 +2347,25 @@ class Spark {
   draw() { ctxFx.fillStyle = `${this.color}${this.alpha})`; ctxFx.beginPath(); ctxFx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctxFx.fill(); }
 }
 const sparks = Array.from({ length: 24 }, () => new Spark());
+function fxCanRun() {
+  if (!document.body.hasAttribute("data-gate-open")) return false;
+  if (document.hidden) return false;
+  var cs = document.getElementById("coverScreen");
+  if (!cs) return false;
+  if (cs.classList.contains("turned-cover") || cs.style.display === "none") return false;
+  return true;
+}
 function loopFx() {
-    if (!document.body.hasAttribute("data-gate-open")) {
-    ctxFx.clearRect(0, 0, widthFx, heightFx);
-    return;
-  }
-  ctxFx.clearRect(0, 0, widthFx, heightFx); sparks.forEach(s => { s.update(); s.draw(); }); fxAnimId = requestAnimationFrame(loopFx); }
+  if (fxAnimId !== null) return;
+  if (!fxCanRun()) { ctxFx.clearRect(0, 0, widthFx, heightFx); return; }
+  ctxFx.clearRect(0, 0, widthFx, heightFx);
+  sparks.forEach(s => { s.update(); s.draw(); });
+  fxAnimId = requestAnimationFrame(function () { fxAnimId = null; loopFx(); });
+}
 loopFx();
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden && fxAnimId === null && document.body.hasAttribute("data-gate-open")) loopFx();
+});
 
 /* ===== СТИХ ===== */
 function buildPoemLetterElements() {

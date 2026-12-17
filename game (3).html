@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Дорожный Пирог</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    font-family: Georgia, 'PT Serif', serif;
+    color: #fff8e7;
+    background: radial-gradient(circle at 50% 30%, #2c1406 0%, #140803 60%, #050201 100%);
+    position: relative; user-select: none;
+    touch-action: none;
+  }
+  .bg {
+    position: fixed; inset: 0;
+    background: url('bg.jpg') center / cover no-repeat;
+    pointer-events: none; z-index: 0; opacity: .9;
+  }
+  .bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(20, 8, 3, .5) 0%, rgba(20, 8, 3, .2) 45%, rgba(5, 2, 1, .7) 100%);
+  }
+  .title {
+    position: relative; z-index: 5;
+    text-align: center; color: #ffd56b;
+    letter-spacing: .18em; text-transform: uppercase;
+    font-size: clamp(13px, 2vh, 16px);
+    padding-top: 14px;
+    text-shadow: 0 2px 10px rgba(0,0,0,.9);
+    opacity: .92;
+  }
+  .hud {
+    position: relative; z-index: 5;
+    display: flex; justify-content: center; gap: 18px;
+    padding: 8px 18px 14px;
+    font-size: clamp(12px, 1.8vh, 14px);
+    color: #f6d79a; letter-spacing: .08em;
+    text-shadow: 0 2px 8px rgba(0,0,0,.85);
+  }
+  .hud b { color: #ffd56b; }
+  .field {
+    position: fixed; inset: 0; z-index: 1; overflow: hidden;
+  }
+  .item {
+    position: absolute;
+    font-size: clamp(28px, 6vh, 42px);
+    line-height: 1; pointer-events: none;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,.55));
+    will-change: top, transform;
+  }
+  .item.ice { font-size: clamp(24px, 5vh, 36px); opacity: .92; }
+  .basket {
+    position: fixed; z-index: 4;
+    width: clamp(60px, 12vh, 90px);
+    height: clamp(60px, 12vh, 90px);
+    font-size: clamp(48px, 11vh, 78px);
+    line-height: 1; pointer-events: none;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 0 18px rgba(255, 213, 107, .55));
+    transition: filter .15s;
+  }
+  .basket.hit { filter: drop-shadow(0 0 26px rgba(255, 213, 107, .95)); }
+  .flash {
+    position: fixed; inset: 0;
+    background: rgba(255, 90, 60, .28);
+    pointer-events: none; z-index: 6;
+    animation: flashRed .35s ease forwards;
+  }
+  @keyframes flashRed { from { opacity: 1; } to { opacity: 0; } }
+  .pop {
+    position: absolute;
+    color: #ffd56b; pointer-events: none;
+    font-size: 20px; font-weight: 700;
+    text-shadow: 0 0 10px rgba(255, 213, 107, .85);
+    z-index: 5;
+    animation: popUp .8s ease-out forwards;
+  }
+  @keyframes popUp {
+    0%   { opacity: 1; transform: translate(-50%, 0) scale(.7); }
+    100% { opacity: 0; transform: translate(-50%, -60px) scale(1.3); }
+  }
+  .goal-big {
+    position: fixed; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 22px; color: #ffd56b;
+    letter-spacing: .1em; text-align: center;
+    pointer-events: none; z-index: 8;
+    text-shadow: 0 0 22px rgba(255, 213, 107, .95);
+    animation: bigPop 1.2s ease-out forwards;
+  }
+  @keyframes bigPop {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(.5); }
+    20%  { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.4); }
+  }
+  .win {
+    position: fixed; inset: 0; display: flex;
+    align-items: center; justify-content: center;
+    background: rgba(5, 2, 1, .75); z-index: 30;
+    animation: fadeIn .35s ease;
+  }
+  .win[hidden] { display: none; }
+  @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+  .win-card {
+    width: min(86vw, 340px); padding: 24px 22px;
+    background: linear-gradient(180deg, rgba(60, 30, 10, .98), rgba(20, 8, 3, .98));
+    border: 1.5px solid #ffd56b; border-radius: 16px;
+    box-shadow: 0 18px 60px rgba(255, 213, 107, .35);
+    text-align: center; color: #fff8e7;
+    animation: popIn .35s cubic-bezier(.3, 1.2, .4, 1);
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(12px) scale(.9); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .win-pie {
+    font-size: 60px; display: inline-block;
+    filter: drop-shadow(0 0 22px rgba(255, 213, 107, .75));
+    animation: bounce 1.4s ease-in-out infinite;
+    margin-bottom: 6px;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50%      { transform: translateY(-8px) rotate(2deg); }
+  }
+  .win-card h2 {
+    margin: 0 0 6px; color: #ffd56b; font-weight: 400;
+    font-size: 18px; letter-spacing: .06em;
+  }
+  .win-card p { margin: 0 0 16px; font-size: 14px; font-style: italic; opacity: .9; }
+  .btn {
+    padding: 10px 24px; font-family: inherit; font-size: 14px; font-weight: 700;
+    border-radius: 8px; cursor: pointer; letter-spacing: .04em;
+    border: 1.5px solid #ffd56b;
+    background: #ffd56b; color: #2c1406;
+    transition: all .18s;
+  }
+  .btn:hover { background: #fff2c8; }
+
+  /* ── тема «Роллы» (Солнечный Кисловодск) ── */
+  body.theme-rolls { background: radial-gradient(circle at 50% 26%, #7a3a14 0%, #3a1a08 62%, #150803 100%); }
+  body.theme-rolls .bg { background: url('bg-rolls.jpg') center / cover no-repeat, radial-gradient(circle at 50% 8%, #ffcf73 0%, #e88a2a 26%, #a6521c 58%, #4a2009 84%, #1c0a03 100%); opacity: 1; }
+  body.theme-rolls .bg::after { background: radial-gradient(ellipse at 50% 40%, rgba(255, 196, 100, .12) 0%, rgba(20, 8, 3, .72) 85%); }
+  body.theme-rolls .title { color: #ffe4a3; }
+  body.theme-rolls .hud { color: #ffe1a8; }
+  body.theme-rolls .hud b { color: #ffd56b; }
+  body.theme-rolls .basket { filter: drop-shadow(0 0 20px rgba(255, 196, 100, .8)); }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="title" id="gameTitle">🥧 Пекарня</div>
+<div class="hud">
+  <span>Собрано: <b id="score">0</b> / <b id="goal">8</b></span>
+</div>
+<div class="field" id="field"></div>
+<div class="basket" id="basket">🧺</div>
+<div class="win" id="win" hidden>
+  <div class="win-card">
+    <div class="win-pie" id="winEmoji">🥧</div>
+    <h2 id="winTitle">✦ Пирог готов ✦</h2>
+    <p id="winText">Мира и Сеня идут дальше.</p>
+    <button class="btn" id="nextBtn">Продолжить путь →</button>
+  </div>
+</div>
+<script>
+(function () {
+  var THEMES = {
+    bakery: {
+      good: ['⭐', '🍒', '🍪', '🥜'],
+      bad: '🧊',
+      badMark: '❄',
+      basket: '🧺',
+      title: '🥧 Пекарня',
+      winEmoji: '🥧',
+      winTitle: '✦ Пирог готов ✦',
+      winText: 'Мира и Сеня идут дальше.',
+      winBig: '✦ Пирог готов ✦',
+      winBtn: 'Продолжить путь →',
+      bodyClass: ''
+    },
+    rolls: {
+      good: ['🍣', '🍙', '🍥', '🥒', '🥑', '🦐'],
+      bad: '🧂',
+      badMark: '✖',
+      basket: '🥡',
+      title: '🍣 Роллы для мамы',
+      winEmoji: '🍣',
+      winTitle: '✦ Сет готов ✦',
+      winText: 'Мама улыбается — самый вкусный обед готов!',
+      winBig: '✦ Роллы готовы ✦',
+      winBtn: 'Продолжить путь →',
+      bodyClass: 'theme-rolls'
+    }
+  };
+  var theme = THEMES.bakery;
+  var GOOD = theme.good;
+  var BAD = theme.bad;
+
+  function pickTheme(config) {
+    config = config || {};
+    var k = String(config.theme || config.gameTheme || '').toLowerCase();
+    if (THEMES[k]) return THEMES[k];
+    var icon = String(config.ctaIcon || '');
+    var title = String(config.title || '') + ' ' + String(config.ctaLabel || '');
+    if (icon.indexOf('🍣') >= 0 || icon.indexOf('🍙') >= 0 || /ролл|суши|сет/i.test(title)) return THEMES.rolls;
+    return THEMES.bakery;
+  }
+
+  function applyTheme(t, config) {
+    theme = t || THEMES.bakery;
+    GOOD = theme.good;
+    BAD = theme.bad;
+    document.body.className = theme.bodyClass || '';
+    var tt = theme.title;
+    if (theme === THEMES.rolls) tt = '🍣 ' + ((config && config.title) || 'Роллы для мамы');
+    var el = document.getElementById('gameTitle'); if (el) el.textContent = tt;
+    el = document.getElementById('basket'); if (el) el.textContent = theme.basket;
+    el = document.getElementById('winEmoji'); if (el) el.textContent = theme.winEmoji;
+    el = document.getElementById('winTitle'); if (el) el.textContent = theme.winTitle;
+    el = document.getElementById('winText'); if (el) el.textContent = theme.winText;
+    el = document.getElementById('nextBtn'); if (el) el.textContent = theme.winBtn;
+  }
+
+  var field, basket, scoreEl, goalEl, winEl, nextBtn;
+
+  var items = [];
+  var score = 0, goal = 8;
+  var basketX = 0, basketY = 0;
+  var running = false, rafId = null;
+  var lastFrame = 0, nextSpawnAt = 0;
+  var spawnEvery = 780;
+  var fallMs = 4400;
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  function spawn() {
+    if (!running) return;
+    var bad = Math.random() < 0.28;
+    var el = document.createElement('div');
+    el.className = 'item' + (bad ? ' ice' : '');
+    el.textContent = bad ? BAD : pick(GOOD);
+    var xPct = rand(8, 92);
+    el.style.left = xPct + '%';
+    el.style.top = '-40px';
+    field.appendChild(el);
+    var H = window.innerHeight;
+    items.push({
+      el: el,
+      xPct: xPct,
+      y: -40,
+      vy: (H * 1.15) / (fallMs * rand(0.85, 1.15)),
+      bad: bad,
+      rot: rand(-12, 12),
+      rotPerMs: rand(-0.03, 0.03)
+    });
+  }
+
+  function pop(text, px, py) {
+    var p = document.createElement('div');
+    p.className = 'pop';
+    p.textContent = text;
+    p.style.left = px + 'px';
+    p.style.top = py + 'px';
+    field.appendChild(p);
+    setTimeout(function () { p.remove(); }, 800);
+  }
+
+  function flash() {
+    var fl = document.createElement('div');
+    fl.className = 'flash';
+    document.body.appendChild(fl);
+    setTimeout(function () { fl.remove(); }, 380);
+  }
+
+  function catchItem(it, px, py) {
+    if (!it.bad) {
+      score++;
+      scoreEl.textContent = String(score);
+      pop('+1', px, py);
+      basket.classList.add('hit');
+      setTimeout(function () { basket.classList.remove('hit'); }, 140);
+      if (score >= goal) setTimeout(win, 280);
+    } else {
+      flash();
+      pop(theme.badMark || '❄', px, py);
+    }
+    if (it.el.parentNode) it.el.remove();
+  }
+
+  function tick(now) {
+    if (!running) return;
+    var dt = lastFrame ? Math.min(50, now - lastFrame) : 16;
+    lastFrame = now;
+
+    if (now >= nextSpawnAt) {
+      spawn();
+      nextSpawnAt = now + spawnEvery * rand(0.75, 1.25);
+    }
+
+    var H = window.innerHeight, W = window.innerWidth;
+    var caught = [];
+
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      it.y += it.vy * dt;
+      it.rot += it.rotPerMs * dt;
+      it.el.style.top = it.y + 'px';
+      it.el.style.transform = 'rotate(' + it.rot + 'deg)';
+
+      var px = (it.xPct / 100) * W;
+
+      if (Math.abs(it.y - basketY) < 46 && Math.abs(px - basketX) < 56) {
+        catchItem(it, px, basketY - 20);
+        caught.push(i);
+        continue;
+      }
+      if (it.y > H + 40) {
+        it.el.remove();
+        caught.push(i);
+      }
+    }
+    for (var j = caught.length - 1; j >= 0; j--) {
+      items.splice(caught[j], 1);
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function win() {
+    running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    items.forEach(function (it) { if (it.el.parentNode) it.el.remove(); });
+    items = [];
+    var big = document.createElement('div');
+    big.className = 'goal-big';
+    big.textContent = theme.winBig;
+    document.body.appendChild(big);
+    setTimeout(function () { winEl.hidden = false; big.remove(); }, 850);
+  }
+
+  function setBasket(x) {
+    var W = window.innerWidth, H = window.innerHeight;
+    basketX = Math.max(40, Math.min(W - 40, x));
+    basketY = H * 0.82;
+    basket.style.left = basketX + 'px';
+    basket.style.top = basketY + 'px';
+  }
+
+  function start(config) {
+    config = config || {};
+    applyTheme(pickTheme(config), config);
+    if (typeof config.goal === 'number') goal = Math.max(3, Math.min(20, config.goal));
+    else if (typeof config.steps === 'number') goal = Math.max(3, Math.min(20, config.steps));
+
+    goalEl.textContent = String(goal);
+    score = 0;
+    scoreEl.textContent = '0';
+    winEl.hidden = true;
+
+    items.forEach(function (it) { if (it.el.parentNode) it.el.remove(); });
+    items = [];
+    lastFrame = 0; nextSpawnAt = 0;
+    spawnEvery = 780;
+    fallMs = 4400;
+
+    setBasket(window.innerWidth / 2);
+
+    running = true;
+    rafId = requestAnimationFrame(function (t) {
+      lastFrame = t;
+      tick(t);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    field = document.getElementById('field');
+    basket = document.getElementById('basket');
+    scoreEl = document.getElementById('score');
+    goalEl = document.getElementById('goal');
+    winEl = document.getElementById('win');
+    nextBtn = document.getElementById('nextBtn');
+
+    window.addEventListener('mousemove', function (e) { setBasket(e.clientX); });
+    window.addEventListener('touchmove', function (e) {
+      if (e.touches[0]) { e.preventDefault(); setBasket(e.touches[0].clientX); }
+    }, { passive: false });
+    window.addEventListener('touchstart', function (e) {
+      if (e.touches[0]) setBasket(e.touches[0].clientX);
+    }, { passive: true });
+
+    nextBtn.addEventListener('click', function () {
+      try { parent.postMessage({ type: 'game:win' }, '*'); } catch (e) {}
+    });
+
+    window.addEventListener('message', function (e) {
+      var msg = e.data || {};
+      if (msg.type === 'game:init') start(msg.config || {});
+    });
+
+    start({});
+    try { parent.postMessage({ type: 'game:ready' }, '*'); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

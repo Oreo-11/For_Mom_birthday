@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" preserveAspectRatio="none">
+  <g class="br-draw" style="--dur:1.8s" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke">
+    <path pathLength="1" d="M 20 20 H 780 V 1180 H 20 Z"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    <g transform="translate(50 50)">
+      <path class="br-draw" style="--dur:1.6s;--d:.5s" pathLength="1" d="M -8 20 H 8 M -6 20 V -6 H 6 V 20 M -8 -8 Q -8 -18 0 -18 Q 8 -18 8 -8"/>
+      <g class="br-flick" style="--d:0s"><path d="M 0 -22 C -3 -26 -3 -32 0 -36 C 3 -32 3 -26 0 -22 Z" fill="currentColor"/></g>
+    </g>
+    <g transform="translate(750 50) scale(-1 1)">
+      <path class="br-draw" style="--dur:1.6s;--d:.8s" pathLength="1" d="M -8 20 H 8 M -6 20 V -6 H 6 V 20 M -8 -8 Q -8 -18 0 -18 Q 8 -18 8 -8"/>
+      <g class="br-flick" style="--d:.3s"><path d="M 0 -22 C -3 -26 -3 -32 0 -36 C 3 -32 3 -26 0 -22 Z" fill="currentColor"/></g>
+    </g>
+    <g transform="translate(50 1150) scale(1 -1)">
+      <path class="br-draw" style="--dur:1.6s;--d:1.1s" pathLength="1" d="M -8 20 H 8 M -6 20 V -6 H 6 V 20 M -8 -8 Q -8 -18 0 -18 Q 8 -18 8 -8"/>
+      <g class="br-flick" style="--d:.5s"><path d="M 0 -22 C -3 -26 -3 -32 0 -36 C 3 -32 3 -26 0 -22 Z" fill="currentColor"/></g>
+    </g>
+    <g transform="translate(750 1150) scale(-1 -1)">
+      <path class="br-draw" style="--dur:1.6s;--d:1.4s" pathLength="1" d="M -8 20 H 8 M -6 20 V -6 H 6 V 20 M -8 -8 Q -8 -18 0 -18 Q 8 -18 8 -8"/>
+      <g class="br-flick" style="--d:.8s"><path d="M 0 -22 C -3 -26 -3 -32 0 -36 C 3 -32 3 -26 0 -22 Z" fill="currentColor"/></g>
+    </g>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    <g transform="translate(110 65)" class="br-draw" style="--dur:1.4s;--d:.6s">
+      <path pathLength="1" d="M 0 0 Q -6 -10 -14 -12 Q -6 -4 0 0"/>
+      <path pathLength="1" d="M 0 0 Q 6 -10 14 -12 Q 6 -4 0 0"/>
+      <path pathLength="1" d="M 0 0 Q 0 -14 4 -18 Q 4 -6 0 0"/>
+    </g>
+    <g transform="translate(110 65)" fill="currentColor" stroke="none">
+      <circle class="br-twinkle" style="--d:.9s" cx="-4" cy="6" r="1.8"/>
+      <circle class="br-twinkle" style="--d:1.4s" cx="4" cy="6" r="1.8"/>
+    </g>
+    <g transform="translate(690 65) scale(-1 1)" class="br-draw" style="--dur:1.4s;--d:1s">
+      <path pathLength="1" d="M 0 0 Q -6 -10 -14 -12 Q -6 -4 0 0"/>
+      <path pathLength="1" d="M 0 0 Q 6 -10 14 -12 Q 6 -4 0 0"/>
+      <path pathLength="1" d="M 0 0 Q 0 -14 4 -18 Q 4 -6 0 0"/>
+    </g>
+    <g transform="translate(690 65) scale(-1 1)" fill="currentColor" stroke="none">
+      <circle class="br-twinkle" style="--d:1.6s" cx="-4" cy="6" r="1.8"/>
+      <circle class="br-twinkle" style="--d:2s" cx="4" cy="6" r="1.8"/>
+    </g>
+  </g>
+</svg>
